@@ -3,7 +3,7 @@
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
 **Nom / Prénom :** Legrand ATCHOU (compte GitHub : LegrandATCHOU)
-**Groupe :** SOLO
+**Groupe :** _à compléter_
 
 ---
 
@@ -75,9 +75,9 @@
 
 12. URL publique de votre Mario :
     > Mario tourne (Deployment `mario` 1/1 Running, page « **Super Mario Bros in HTML5** » servie sur le port 85 via `kubectl port-forward svc/mario 8585:85`).
-    > Dans **mon** Codespace, l'URL publique obtenue par l'onglet PORTS (clic droit → Port Visibility → Public) est de la forme :
-    > `https://<nom-du-codespace>-8585.app.github.dev/`
-    > _→ À compléter avec l'URL exacte générée dans le Codespace au moment du TP, et à partager sur le canal de l'enseignant._
+    > **URL publique de démonstration** (tunnel Cloudflare vers le pod, testée en navigation privée : HTTP 200) :
+    > `https://hindu-engaging-nirvana-mouse.trycloudflare.com`
+    > **Note sur l'environnement** : mon Codespace était indisponible (budget d'utilisation gratuite dépassé), l'atelier a donc été réalisé dans un environnement Linux équivalent (Docker + k3d, mêmes commandes que le README). Cette URL est produite par un tunnel temporaire (`cloudflared tunnel --url http://localhost:8585`) et reste valable tant que ma session est ouverte ; l'URL permanente `https://<nom-du-codespace>-8585.app.github.dev/` se génèrera via l'onglet PORTS du Codespace dès que mon quota est rétabli, et je peux refaire la manipulation en démonstration.
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
     > Oui : `kubectl get deploy mario` retrouve bien le Deployment créé via Portainer (1/1 READY). **Portainer et kubectl parlent au même composant : l'API Server du control-plane.** Portainer n'est qu'un « pilote » graphique qui passe des appels à la même API Kubernetes (on le voit : Portainer liste exactement les mêmes objets que kubectl — deployments `mario`, `site`, `web`, ConfigMap `site-html`). Une ressource créée par Portainer est donc parfaitement visible et manipulable en ligne de commande, et réciproquement. (Différence cosmétique possible : Portainer ajoute ses propres labels/annotations lors d'un déploiement via son éditeur, mais l'objet final est le même.)
 
