@@ -12,7 +12,8 @@ data:
       <head><meta charset="utf-8"><title>Mon site sur Kubernetes</title></head>
       <body>
         <h1>Bienvenue sur mon site</h1>
-        <!-- TODO : personnalisez la page (votre nom, votre groupe...) -->
-        <p>Servi par Kubernetes.</p>
+        <p>Servi par Kubernetes (cluster k3d : 1 control plane, 2 workers).</p>
+        <p>Contenu stocké dans la ConfigMap <code>site-html</code> — il survit à la suppression des pods.</p>
+        <p>Atelier Kubernetes 2026 — M2 Informatique</p>
       </body>
     </html>

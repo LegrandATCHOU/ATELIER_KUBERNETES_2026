@@ -1,5 +1,5 @@
 # Exercice 4 — Le Deployment de votre site.
-# Remplacez chaque TODO, puis : kubectl apply -f k8s/site/
+# Tous les champs sont complétés. Appliquer avec : kubectl apply -f k8s/site/
 # Aide : kubectl explain deployment.spec.template.spec.containers
 apiVersion: apps/v1
 kind: Deployment
@@ -8,10 +8,10 @@ metadata:
   labels:
     app: site
 spec:
-  replicas: 1                      # Exercice 5 : vous changerez cette valeur
+  replicas: 3                      # Exercice 5.1 : passage à 3 réplicas
   selector:
     matchLabels:
-      app: TODO                    # doit correspondre aux labels du template ci-dessous
+      app: site               # doit correspondre aux labels du template ci-dessous
   template:
     metadata:
       labels:
@@ -19,13 +19,26 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: TODO              # utilisez nginx:1.27 (version précise, pas "latest")
+          image: nginx:1.28   # version précise, pas "latest" (mise à jour 5.2)
           ports:
-            - containerPort: TODO  # le port sur lequel nginx écoute
+            - containerPort: 80
           volumeMounts:
             - name: html
-              mountPath: TODO      # le dossier servi par nginx (cf. exercice 3)
+              mountPath: /usr/share/nginx/html
+          readinessProbe:            # Bonus B : trafic uniquement vers les pods prêts
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:                 # Bonus B : demandes et limites de ressources
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
       volumes:
         - name: html
           configMap:
-            name: TODO             # le nom de la ConfigMap de configmap.yaml
+            name: site-html
