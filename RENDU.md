@@ -3,7 +3,7 @@
 > Complétez ce fichier au fil de l'atelier, puis faites un commit et un push (voir la section « Rendu » du README).
 
 **Nom / Prénom :** Legrand ATCHOU (compte GitHub : LegrandATCHOU)
-**Groupe :** _à compléter_
+**Groupe :** SOLO
 
 ---
 
@@ -85,6 +85,7 @@
 
 14. Bonus réalisés et remarques :
     > **A — Ingress** : `ingress.yaml` complété (`service: site`, `port: 80`), classe Traefik (embarquée dans k3s). Le site répond sur le port 8081 du load balancer (HTTP 200 avec le `<h1>`). Test de résilience : après suppression des pods, le site reste accessible (HTTP 200 mesuré pendant la recréation — au pire un bref 503 le temps que le ReplicaSet recrée un pod, retour automatique à 200). C'est plus robuste que les `port-forward`, qui sont attachés à un pod unique et meurent avec lui.
+    > Démo publique du site (tunnel temporaire, valable pendant la session) : `https://protecting-retreat-agent-exam.trycloudflare.com`
     >
     > **B — Probes et ressources** : ajout d'une `readinessProbe` HTTP sur `/` (port 80) et de `resources` (requests 50m CPU / 32Mi, limits 100m CPU / 64Mi). Test avec `path: /nope` : le pod reste **`READY 0/1`** (jamais Ready), le rollout **bloque**, le pod est exclu des endpoints — mais le site reste accessible car ce sont les anciens pods sains qui servent le trafic. Une sonde sur un mauvais chemin « met le pod au placard » sans le tuer.
     >
